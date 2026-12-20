@@ -14,7 +14,7 @@ This repository implements a five-module computational audit framework designed 
 2. **Module 2 (Dual-Pathway Connectivity Mapping):** NIH SigCom LINCS (`l1000_cp`) signature reversal/mimicry screen with sign harmonization, cytotoxic triage (`307` non-cytotoxic compounds), and ranking by `Dual_score = s1_mimic + |s3_rev|` (restricted to `net_consistent = TRUE`).
 3. **Module 3 & Module B (Single-Nucleus Target-Expression Detectability & Donor Sensitivity Audit):** Curated young-muscle snRNA-seq gating (`GSE167186`, `8,681` nuclei), marker-validated bed-rest deconvolution (`GSE113165`, `28` paired subjects / `56` biopsies), full 17-donor aged reprocessing (`55,380` QC nuclei), equal-weight per-donor medians/threshold counts, excluding-`HM23` aged re-audit, 17-donor leave-one-donor-out (LODO), and 5-seed `400`-UMI binomial thinning (seeds `42, 101, 202, 303, 404`).
 4. **Module 4 (Network Topology & Structure-Based Docking):** STRING v12.0 protein interaction topology/enrichment and AutoDock Vina v1.2.7 docking + native-ligand redocking RMSD verification across nine human holo-PDB structures (`1FCY`, `5U3Q`, `1X7R`, `1Q5K`, `4KIK`, `9V8H`, `4LXZ`, `5EDU`, `2VQM`).
-5. **Module 5 (External Replication, Cross-Tissue MR/Colocalization/SMR–HEIDI & Translational Audit):** External evaluation across `GSE111016`, `GSE1428`, and `GSE167186` bulk RNA-seq (`n = 72` men); two-sample drug-target MR (`eQTLGen` whole blood and exploratory `GTEx v8` skeletal muscle vs. UK Biobank ALM, right-hand grip strength, and usual walking pace), `±500 kb` `coloc.abf`, `SMR–HEIDI`, `SuSiE-coloc`, RDKit physicochemical/ADMET descriptors, and ClinicalTrials.gov v2 audit.
+5. **Module 5 (External Replication, Cross-Tissue MR/Colocalization/SMR–HEIDI & Translational Audit):** External evaluation across `GSE111016`, `GSE1428`, `GSE111006`, `GSE111010`, and `GSE167186` bulk RNA-seq (`n = 72` men); two-sample drug-target MR (`eQTLGen` whole blood and exploratory `GTEx v8` skeletal muscle vs. UK Biobank ALM, right-hand grip strength, and usual walking pace), `±500 kb` `coloc.abf`, `SMR–HEIDI`, `SuSiE-coloc`, RDKit physicochemical/ADMET descriptors, and ClinicalTrials.gov v2 audit.
 
 ---
 
@@ -29,16 +29,26 @@ This repository implements a five-module computational audit framework designed 
 └── scripts/
     ├── 01a_module1_microarray_deg_S1_S2.R               # Affymetrix/RefSeq/Brainarray probe mapping & limma DEG extraction (S1/S2)
     ├── 01b_module1_rnaseq_deg_GSE97084.R                # DESeq2 RNA-seq differential expression (GSE97084 resistance training)
-    ├── 01c_module1_rra_consensus_signatures.R           # RobustRankAggreg consensus signature generation (up/down gene lists)
+    ├── 01c_module1_rra_consensus_signatures.R           # RobustRankAggreg consensus signature generation (S1/S2/S3)
     ├── 02a_module2_sigcom_lincs_query.R                 # NIH SigCom LINCS (l1000_cp) API query & directional filtering
     ├── 02b_module2_sign_fix_and_merge.R                 # S1/S2/S3 perturbation sign harmonization & Dual_score merge
     ├── 02c_module2_cytotoxic_triage.R                   # Antineoplastic/cytotoxic exclusion & 307-compound pool export
     ├── 02d_module2_top12_and_fig2.R                     # Top 12 candidate summary & Figure 2 generation
-    ├── 03_module3_gse167186_snrna_and_bulk.py           # 17-donor GSE167186 snRNA-seq QC/pseudobulk & bulk RNA-seq/clinical correlations
-    ├── ModuleB_Donor_Sensitivity_and_Audit_OneClick.R   # Per-donor medians, excluding-HM23, LODO, 5-seed 400-UMI thinning & GSE113165 pairing audit
-    ├── 04_module4_vina_docking.py                       # AutoDock Vina v1.2.7 docking & native redocking RMSD validation (9 holo-PDBs)
-    ├── 05a_module5_admet_clinical_audit.py              # RDKit ADMET/PAINS/QED descriptors & ClinicalTrials.gov v2 query
-    └── 05b_module5_mr_smr_coloc.R                       # TwoSampleMR (eQTLGen + GTEx v8 muscle), coloc.abf, SMR–HEIDI & SuSiE-coloc
+    ├── 03a_module3_gse167186_curated_atlas.R            # Curated 8,681-nucleus GSE167186 atlas & GSE113165 verification
+    ├── 03b_module3_music_deconv_and_gating.R            # MuSiC + NNLS bed-rest deconvolution, paired DE & 20-target gating
+    ├── 03c_module3_fig3.R                               # Figure 3 generation (deconvolution & target accessibility gate)
+    ├── 03d_module3_gse167186_snrna_and_bulk.py          # 17-donor GSE167186 snRNA-seq QC/pseudobulk & bulk RNA-seq/clinical correlations
+    ├── 03e_moduleB_donor_sensitivity_and_audit.R        # Per-donor medians, excluding-HM23, LODO, 5-seed 400-UMI thinning & GSE113165 audit
+    ├── 04a_module4_string_ppi_enrichment.R              # STRING v12.0 PPI centrality & KEGG/GO-BP/Reactome enrichment
+    ├── 04b_module4_fig4.R                               # Figure 4 generation (PPI network & enrichment bubble plot)
+    ├── 04c_module4_vina_docking.py                      # AutoDock Vina v1.2.7 docking & native redocking RMSD validation (9 holo-PDBs)
+    ├── 05a_module5_external_sarcopenia.R                # External sarcopenia cohorts (GSE111016 / GSE111006 / GSE111010)
+    ├── 05b_module5_external_fig6.R                      # External validation visualization (GSE111016, n = 39)
+    ├── 05c_module5_eqtlgen_mr_coloc.R                   # Primary eQTLGen blood drug-target MR (39 tests) & ±500 kb coloc.abf
+    ├── 05d_module5_mr_coloc_fig7.R                      # MR forest plot, sensitivity & colocalization visualization
+    ├── 05e_module5_gse1428_sensitivity.R                # Independent healthy muscle-aging cohort (GSE1428) sensitivity check
+    ├── 05f_module5_gtex_muscle_mr_smr_heidi_susie.R     # Exploratory GTEx v8 skeletal muscle MR (15 tests), SMR–HEIDI & SuSiE-coloc
+    └── 05g_module5_admet_clinical_audit.py              # RDKit ADMET/PAINS/QED descriptors & ClinicalTrials.gov v2 audit
 ```
 
 ---
@@ -72,8 +82,8 @@ All analyses were executed on **Windows 11 x64** (`x86_64-w64-mingw32/x64`):
 
 ## Reproducibility Notes
 
-* **Single-nucleus thinning & donor audit:** Run `scripts/ModuleB_Donor_Sensitivity_and_Audit_OneClick.R` to reproduce the unified `seed = 42` 400-UMI values (`S10A`), equal-weight donor medians/threshold counts (`S10D`), 340-row per-donor table (`S10E`), `GSE113165` 56-sample pairing audit (`S10F`), and 200-row 5-seed matrix (`S10G`) with `0/40` discrepancies.
-* **MR & Fine-mapping:** `scripts/05b_module5_mr_smr_coloc.R` requires an active IEU OpenGWAS API token (`OPENGWAS_JWT`) and local or API-accessible 1000 Genomes Phase 3 EUR LD reference panels.
+* **Single-nucleus thinning & donor audit:** Run `scripts/03e_moduleB_donor_sensitivity_and_audit.R` to reproduce the unified `seed = 42` 400-UMI values (`S10A`), equal-weight donor medians/threshold counts (`S10D`), 340-row per-donor table (`S10E`), `GSE113165` 56-sample pairing audit (`S10F`), and 200-row 5-seed matrix (`S10G`) with `0/40` discrepancies.
+* **MR & Fine-mapping:** `scripts/05c_module5_eqtlgen_mr_coloc.R` and `scripts/05f_module5_gtex_muscle_mr_smr_heidi_susie.R` require an active IEU OpenGWAS API token (`OPENGWAS_JWT`) and API-accessible or local 1000 Genomes Phase 3 EUR LD reference panels.
 
 ---
 
