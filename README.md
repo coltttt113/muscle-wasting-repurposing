@@ -89,4 +89,4 @@ All analyses were executed on **Windows 11 x64** (`x86_64-w64-mingw32/x64`):
 
 ## License & Citation
 
-This codebase is released under the **MIT License** (see `LICENSE`). If you use these scripts or workflows, please cite the accompanying manuscript and archived Zenodo snapshot (`DOI: [Insert Zenodo DOI after release]`).
+This codebase is released under the **MIT License** (see `LICENSE`). If you use these scripts or workflows, please cite the accompanying manuscript and archived Zenodo snapshot (v1.0.0; DOI: [10.5281/zenodo.25453829](https://doi.org/10.5281/zenodo.25453829); Repository: https://github.com/coltttt113/muscle-wasting-repurposing).
