@@ -167,8 +167,8 @@ pC <- ggplot(loc_dt, aes(x = Cell_Label, y = Gene)) +
 gate_dt[, Gate_Label := factor(
   ifelse(Module4_Gate == "PASS_High_Accessible", "PASS: High (n=9)",
          ifelse(Module4_Gate == "PASS_Moderate_Restricted", "PASS: Moderate (n=6)",
-                "EXCLUDE: Low/Absent (n=5)")),
-  levels = c("PASS: High (n=9)", "PASS: Moderate (n=6)", "EXCLUDE: Low/Absent (n=5)")
+                "Low_Detectability (n=5)")),
+  levels = c("PASS: High (n=9)", "PASS: Moderate (n=6)", "Low_Detectability (n=5)")
 )]
 gate_dt[, Disuse_Up := Bulk_Paired_P < 0.01 & Bulk_Disuse_LFC > 0]
 gate_dt[, Label_Txt := ifelse(Disuse_Up, paste0(Gene, " (Disuse Up)"), Gene)]
@@ -176,7 +176,7 @@ gate_dt[, Label_Txt := ifelse(Disuse_Up, paste0(Gene, " (Disuse Up)"), Gene)]
 gate_pal <- c(
   "PASS: High (n=9)"          = "#1B4F72",
   "PASS: Moderate (n=6)"      = "#D68910",
-  "EXCLUDE: Low/Absent (n=5)" = "#95A5A6"
+  "Low_Detectability (n=5)" = "#95A5A6"
 )
 
 pD <- ggplot(gate_dt, aes(x = Bulk_Mean_CPM, y = Max_CT_Pct, color = Gate_Label)) +
