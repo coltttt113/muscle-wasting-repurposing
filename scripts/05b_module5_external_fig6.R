@@ -20,7 +20,7 @@ read_sig <- function(pat) {
 }
 s3_up <- read_sig("S3.*up"); s3_dn <- read_sig("S3.*down|S3.*dn")
 
-# ---------- Fig 7A ----------
+# ---------- Fig 6A ----------
 top_u <- tt[Gene %in% s3_up & logFC > 0][order(P.Value)][1:min(15, .N), Gene]
 top_d <- tt[Gene %in% s3_dn & logFC < 0][order(P.Value)][1:min(15, .N), Gene]
 hm_genes <- c(top_u, top_d)
@@ -53,7 +53,7 @@ pA <- ggplot(hm_long, aes(x = Sample, y = Gene, fill = Z)) +
         plot.subtitle = element_text(size = 8.0, color = "#4A5568"),
         panel.spacing = unit(0.25, "lines"))
 
-# ---------- Fig 7B ----------
+# ---------- Fig 6B ----------
 key_targets <- c("RYR1", "HDAC4", "HDAC6", "HDAC1")
 box_df <- as.data.frame(t(expr[key_targets, , drop = FALSE]))
 box_df$Group <- grp
@@ -77,7 +77,7 @@ pB <- ggplot(box_long, aes(x = Group, y = Expr, fill = Group)) +
         plot.title = element_text(face = "bold", size = 10.5),
         plot.subtitle = element_text(size = 8.2, color = "#4A5568"))
 
-# ---------- Fig 7C ----------
+# ---------- Fig 6C ----------
 roc_s3 <- roc(grp, score_s3, levels = c("Control", "Sarcopenia"), direction = "<", quiet = TRUE)
 roc_s1 <- roc(grp, score_s1, levels = c("Control", "Sarcopenia"), direction = "<", quiet = TRUE)
 ci_s3  <- as.numeric(ci.auc(roc_s3))
@@ -108,7 +108,7 @@ pC <- ggplot(roc_df, aes(x = FPR, y = TPR, color = Sig)) +
         plot.title = element_text(face = "bold", size = 10.5),
         plot.subtitle = element_text(size = 8.2, color = "#4A5568"))
 
-fig7 <- pA + (pB / pC + plot_layout(heights = c(1.15, 1))) + plot_layout(widths = c(1.25, 1))
-ggsave("./figures/Fig7_Module5_External_Validation.png", fig7, width = 14.5, height = 8.8, dpi = 300, bg = "white")
-ggsave("./figures/Fig7_Module5_External_Validation.pdf", fig7, width = 14.5, height = 8.8, bg = "white")
-cat("Fig 7 终版修复完成（零警告，n = 39）！\n")
+fig6 <- pA + (pB / pC + plot_layout(heights = c(1.15, 1))) + plot_layout(widths = c(1.25, 1))
+ggsave("./figures/Fig6_Module5_External_Validation.png", fig6, width = 14.5, height = 8.8, dpi = 300, bg = "white")
+ggsave("./figures/Fig6_Module5_External_Validation.pdf", fig6, width = 14.5, height = 8.8, bg = "white")
+cat("Fig 6 终版修复完成（零警告，n = 39）！\n")
