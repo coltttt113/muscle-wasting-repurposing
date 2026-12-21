@@ -87,18 +87,29 @@ All analyses were executed on **Windows 11 x64** (`x86_64-w64-mingw32/x64`):
 
 ---
 
-## Supplementary Table Index
+## Submission Filename Mapping
 
-The supplementary result tables are deposited with the manuscript (not redistributed in this code repository). The mapping between the working spreadsheet filenames and the manuscript supplementary-table labels is:
+The supplementary tables and manuscript documents are deposited with the submission (not redistributed in this code repository). The working filenames used in the analysis map to the submission filenames as follows:
 
-| Working spreadsheet filename | Manuscript supplementary label |
+**Supplementary tables**
+
+| Working filename | Submission filename |
 | :--- | :--- |
-| `Supplementary_Table1_Module1_Cohort_Audit.xlsx` | S1 |
-| `Table1_Module2_Repurposing_Candidates.xlsx` | Module 2 full ranking |
-| `Supplementary_Tables_S2_S3_Module3.xlsx` | S2–S3 |
-| `Supplementary_Tables_S4_to_S7_Module4.xlsx` | S4–S7 |
-| `Tables_Module5_MR_ADMET_Evidence.xlsx` | S8–S9 |
-| `Supplementary_Table_S10.xlsx` | S10A–S10G |
+| `Supplementary_Table1_Module1_Cohort_Audit.xlsx` | `Table S1 Cohorts.xlsx` |
+| `Table1_Module2_Repurposing_Candidates.xlsx` | `Table S2 Drug Screening.xlsx` |
+| `Supplementary_Tables_S2_S3_Module3.xlsx` | `Table S3 S4 Single Nucleus.xlsx` |
+| `Supplementary_Tables_S4_to_S7_Module4.xlsx` | `Table S5 S8 Network Docking.xlsx` |
+| `Tables_Module5_MR_ADMET_Evidence.xlsx` | `Table S9 S10 MR Validation.xlsx` |
+| `Supplementary_Table_S10.xlsx` | `Table S11 Sensitivity HPA.xlsx` |
+
+**Manuscript documents**
+
+| Working filename | Submission filename |
+| :--- | :--- |
+| `Supplementary_Methods_GeroScience_Final.docx` | `Supplementary Methods.docx` |
+| `Manuscript_GeroScience_Final(1).docx` | `Main Manuscript.docx` |
+| `Cover_Letter_GeroScience_Final.docx` | `Cover Letter.docx` |
+
 ## License & Citation
 
 This codebase is released under the **MIT License** (see `LICENSE`). If you use these scripts or workflows, please cite the accompanying manuscript and archived Zenodo snapshot (v1.0.0; DOI: [10.5281/zenodo.25453829](https://doi.org/10.5281/zenodo.25453829); Repository: https://github.com/coltttt113/muscle-wasting-repurposing).
