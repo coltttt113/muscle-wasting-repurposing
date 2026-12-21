@@ -1,3 +1,4 @@
+# Figure mapping: original draft Fig7 -> manuscript Figure 6 (Module 5 external validation)
 suppressPackageStartupMessages({
   library(data.table); library(ggplot2); library(ggpubr)
   library(pROC); library(patchwork); library(tidyr); library(dplyr)
