@@ -1,5 +1,7 @@
 # ==============================================================================
 # Module 5 · Step 4: 绘制 Fig 7A–C (药物靶点 MR 森林图 + 稳健性 + COLOC)
+# Figure mapping: original draft Fig8 -> manuscript Figure 7 (MR/COLOC);
+#                 composite evidence matrix -> manuscript Figure 8 (no script in this repo)
 # ==============================================================================
 suppressPackageStartupMessages({
   library(data.table); library(ggplot2); library(patchwork); library(tidyr)
