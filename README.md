@@ -87,6 +87,18 @@ All analyses were executed on **Windows 11 x64** (`x86_64-w64-mingw32/x64`):
 
 ---
 
+## Supplementary Table Index
+
+The supplementary result tables are deposited with the manuscript (not redistributed in this code repository). The mapping between the working spreadsheet filenames and the manuscript supplementary-table labels is:
+
+| Working spreadsheet filename | Manuscript supplementary label |
+| :--- | :--- |
+| `Supplementary_Table1_Module1_Cohort_Audit.xlsx` | S1 |
+| `Table1_Module2_Repurposing_Candidates.xlsx` | Module 2 full ranking |
+| `Supplementary_Tables_S2_S3_Module3.xlsx` | S2–S3 |
+| `Supplementary_Tables_S4_to_S7_Module4.xlsx` | S4–S7 |
+| `Tables_Module5_MR_ADMET_Evidence.xlsx` | S8–S9 |
+| `Supplementary_Table_S10.xlsx` | S10A–S10G |
 ## License & Citation
 
 This codebase is released under the **MIT License** (see `LICENSE`). If you use these scripts or workflows, please cite the accompanying manuscript and archived Zenodo snapshot (v1.0.0; DOI: [10.5281/zenodo.25453829](https://doi.org/10.5281/zenodo.25453829); Repository: https://github.com/coltttt113/muscle-wasting-repurposing).
