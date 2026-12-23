@@ -66,7 +66,7 @@ m13 <- merge(a1, a3[, -"pert_name"], by = "pert_key")
 cor13 <- cor.test(m13$S1_mean_z, m13$S3_mean_z, method = "spearman")
 
 sink("./cmap_final_deep_audit.txt")
-cat("================== 模块二 SigCom LINCS (30,000 签名符号修正后终极审计) ==================\n")
+cat("================== Module 2: SigCom LINCS sign harmonization (30,000 signatures) ==================\n")
 cat("--- 方向基准校验 (与网页端 100% 对齐) ---\n")
 cat(sprintf("  S1 triptolide max_mimic = %.2f (网页端 13.74)\n", a1[pert_key == "triptolide", S1_mimic]))
 cat(sprintf("  S3 tretinoin  min_rev   = %.2f (网页端 -12.22)\n", a3[pert_key == "tretinoin", S3_rev]))
@@ -102,4 +102,4 @@ print(head(dual_multi[, .(
   S3_c = S3_cells_r
 )], 35))
 sink()
-cat("修正整合完成！请把 ./cmap_final_deep_audit.txt 发给我查看。\n")
+cat("Sign harmonization and merging complete. Summary: ./cmap_final_deep_audit.txt\n")

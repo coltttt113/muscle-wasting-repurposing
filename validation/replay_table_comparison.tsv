@@ -1,0 +1,10 @@
+Reference	Replayed	Pass
+data/reference_outputs/MR_blood_all_specifications.tsv	reproduced/evidence/MR_blood_all_specifications.tsv	TRUE
+data/reference_outputs/MR_coloc_all10.tsv	reproduced/evidence/MR_coloc_all10.tsv	TRUE
+data/reference_outputs/figure2_counts.tsv	reproduced/evidence/figure2_counts.tsv	TRUE
+data/reference_outputs/figure6_auc_all_cohorts.tsv	reproduced/evidence/figure6_auc_all_cohorts.tsv	TRUE
+data/reference_outputs/figure8_candidate_matrix.tsv	reproduced/evidence/figure8_candidate_matrix.tsv	TRUE
+data/evidence/module2/Module2_curated_vs_score_top12.tsv	reproduced/module2/Module2_curated_vs_score_top12.tsv	TRUE
+data/evidence/module2/Module2_full_ranked_pool.tsv	reproduced/module2/Module2_full_ranked_pool.tsv	TRUE
+data/evidence/module2/Module2_name_list_exclusions.tsv	reproduced/module2/Module2_name_list_exclusions.tsv	TRUE
+data/evidence/module2/Module2_top39_audit.tsv	reproduced/module2/Module2_top39_audit.tsv	TRUE

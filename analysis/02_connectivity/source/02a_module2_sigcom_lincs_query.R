@@ -182,4 +182,4 @@ print(head(dual_s2[, .(
   S3_c = S3_cells_r
 )], 25))
 sink()
-cat("深度检索与整合完成！请把 ./cmap_deep_audit.txt 发给我查看。\n")
+cat("Connectivity mapping complete. Summary: ./cmap_deep_audit.txt\n")

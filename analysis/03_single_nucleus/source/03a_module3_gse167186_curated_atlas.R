@@ -166,4 +166,4 @@ cat("\n--- [5] 模块 2 20 个核心药理靶点在 snRNA 与 Bulk 中的覆盖�
 print(t_check, row.names = FALSE)
 sink()
 
-cat("Step 1 完成！请把 ./step3_1_cluster_audit.txt 发给我审核各 Cluster 注释。\n")
+cat("Reference atlas preparation complete. Cluster annotations: ./step3_1_cluster_audit.txt\n")

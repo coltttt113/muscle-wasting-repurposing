@@ -260,4 +260,4 @@ cat("\n门控汇总频数:\n")
 print(table(gate_dt$Module4_Gate))
 sink()
 
-cat("Step 2 & 3 完成！请把 ./step3_2_audit.txt 发给我审查。\n")
+cat("Deconvolution and transcript detection complete. Summary: ./step3_2_audit.txt\n")
