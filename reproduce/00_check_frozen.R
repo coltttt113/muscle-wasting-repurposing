@@ -1,0 +1,58 @@
+# Execute from the repository root. Only frozen derived files; no network access.
+suppressPackageStartupMessages(library(data.table))
+read <- function(p) fread(file.path("data",p))
+dir.create("reproduced/evidence",recursive=TRUE,showWarnings=FALSE)
+checks <- list()
+check <- function(label,pass,details=""){
+  checks[[length(checks)+1L]] <<- data.table(Check=label,Pass=isTRUE(pass),Detail=details)
+  if(!isTRUE(pass)) warning(label,call.=FALSE)
+}
+inv <- read("evidence/module1/contrast_inventory.tsv")
+check("Unique discovery accessions and contrasts",nrow(inv)==35L&&uniqueN(inv$accession)==31L,"35 contrasts, 31 accessions; S2 nested.")
+rep <- read("evidence/module1/archive_comparison.tsv")
+check("Archived microarray replay checks",nrow(rep)==33L&&all(rep$exact_primary),"Checks the archived comparison table, not a fresh replay from expression matrices.")
+for(n in c("GSE97084","GSE113165")){
+ a<-read(paste0("evidence/module1/",n,"_raw_replay.tsv"))
+ check(paste(n,"archived count-matrix replay"),nrow(a)==1L&&a$max_abs_logFC_diff==0&&a$max_abs_P_diff==0)
+}
+sig <- read("evidence/module1/signature_replay.tsv")
+check("Eight archived directional signature replays",nrow(sig)==8L&&all(sig$exact_order)&&all(sig$archived_threshold_count_match)&&sum(sig$archived_n)==1100L)
+for(l in paste0("S",1:4)){
+ full <- read(paste0("plot_inputs/signatures/",l,"_meta_full_table.tsv"))
+ for(d in c("up","down")){
+  genes<-readLines(file.path("data/plot_inputs/signatures",paste0("signature_",l,"_",d,".txt")),warn=FALSE)
+  check(paste(l,d,"signature size and membership"),length(genes)==if(l=="S4")100L else 150L)
+  check(paste(l,d,"signature uniqueness"),!anyDuplicated(genes)&&all(genes%in%full$gene))
+ }
+}
+p <- read("plot_inputs/Module2_full_ranked_pool.tsv")
+check("Retained pool and manual panel",nrow(p)==307L&&sum(p$selected_panel)==12L&&sum(p$selected_panel&p$score_only_top12)==5L&&max(p$pool_rank[p$selected_panel])==39L)
+check("Name-list exclusions",nrow(read("plot_inputs/Module2_name_list_exclusions.tsv"))==32L)
+g <- read("plot_inputs/module3/Module3_young_reference_gate_recomputed.tsv")
+check("Target count and archival gate agreement",nrow(g)==20L&&sum(grepl("^PASS",g$Gate))==15L&&all(g$Gate_match))
+don <- read("evidence/module3/Module3_donor_QC.tsv")
+check("Donor QC archived count",nrow(don)==17L&&sum(don$Nuclei)==55380L)
+seed <- read("plot_inputs/module3/Module3_five_seeds_recomputed.tsv")
+check("Five-seed complete 20-target matrix",nrow(seed)==200L&&uniqueN(seed$Seed)==5L)
+n <- read("evidence/module4/network_sensitivity_summary.tsv")
+check("Original network edge count",n[scenario=="all15"&threshold==400,edges]==55L&&n[scenario=="without6HDAC"&threshold==400,edges]==14L)
+red<-read("evidence/module4/redocking_9_structures.tsv")
+check("Reported docking pose-recovery counts",nrow(red)==9L&&sum(red$Reported_RMSD_A<2)==4L,"Reported values only; raw poses not independently verified.")
+m <- read("plot_inputs/mr/mr_primary_and_sensitivity_v3.tsv")
+check("Blood MR specification counts",nrow(m)==147L&&identical(sort(as.integer(table(m$Spec))),c(36L,36L,36L,39L)))
+b <- m[Spec=="Primary_100kb_5e8_r01"]
+check("Primary MR FDR result",nrow(b)==36L&&sum(b$BH_FDR_raw<.05)==1L&&b[BH_FDR_raw<.05,Gene]=="GSK3B"&&b[BH_FDR_raw<.05,Outcome_Name]=="ALM")
+check("BH correction within each specification",all(m[,isTRUE(all.equal(BH_FDR_raw,p.adjust(MR_P_raw,"BH"),tolerance=1e-12)),by=Spec]$V1))
+co<-read("plot_inputs/mr/mr_coloc_results_v3.tsv")
+check("Blood regional colocalization",nrow(co)==10L&&all(co$PP.H4<.05),"No strong sharing signal among estimated pairs.")
+mus<-read("plot_inputs/mr/GTEx_v8_Muscle_MR_v3.tsv")
+check("Muscle MR multiplicity",nrow(mus)==15L&&all(mus$BH_FDR_muscle>=.05))
+smr<-read("plot_inputs/mr/official_smr_summary.tsv")
+check("Official SMR estimated/ineligible distinction",nrow(smr)==5L&&sum(smr$Status=="Estimated")==4L)
+mc<-read("plot_inputs/mr/muscle_coloc_summary_retry.tsv")
+check("Muscle coloc prior grid",nrow(mc)==15L&&uniqueN(mc$Gene)==5L&&sum(mc$Primary)==5L&&all(mc$Status=="Estimated"))
+r<-rbindlist(checks)
+fwrite(r,"reproduced/evidence/frozen_checks.tsv",sep="\t")
+print(r)
+if(!all(r$Pass))stop("Frozen consistency checks failed; inspect output before proceeding.")
+cat("PASS:",nrow(r),"consistency checks. No raw analyses run.\n")

@@ -1,71 +1,36 @@
-# History files
 .Rhistory
-.Rapp.history
-
-# Session Data files
 .RData
-.RDataTmp
-
-# User-specific files
 .Ruserdata
-
-# Example code in package build process
-*-Ex.R
-
-# Output files from R CMD build
-/*.tar.gz
-
-# Output files from R CMD check
-/*.Rcheck/
-
-# RStudio files
 .Rproj.user/
-
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
-
-# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
-.httr-oauth
-
-# knitr and R markdown default cache directories
-*_cache/
-/cache/
-
-# Temporary files created by R markdown
-*.utf8.md
-*.knit.md
-
-# R Environment Variables
 .Renviron
 .env
-
-# pkgdown site
-docs/
-
-# translation temp files
-po/*~
-
-# RStudio Connect folder
-rsconnect/
-
-# compiled code
-src/*.o
-src/*.so
-src/*.dll
-
-# Python
+.env.*
+!.env.example
+*.log
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Large data / binary artifacts (do not redistribute)
+*.pyc
+reproduced/
+geo_cache/
+cmap_queries/
+cmap_results/
+deg_S*/
+sc_ref/
+GSE167186_h5_cache/
+ModuleB_Audit_Outputs/
+module3_results/
+module4_results/
+module5_results*/
+LD_tools/
+platform_cache/
+*.bed
+*.bim
+*.fam
 *.h5
 *.hdf5
-*.rds
+*.pdbqt
+*.exe
 *.zip
-*.tar
+*.tgz
 *.tar.gz
-*.7z
-*.rar
+*.tmp
+.DS_Store

@@ -1,0 +1,1 @@
+PASS: 00_extract_platform_annotations.ps1 (syntax only)

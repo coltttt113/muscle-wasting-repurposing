@@ -17,7 +17,7 @@ cytotoxic_regex <- paste0(
   "erlotinib|gefitinib|lapatinib|crizotinib|venetoclax|olaparib|rucaparib)$"
 )
 
-# 终极 12 个机制聚焦 + 临床可转化明星药 (含 PPARd 阳性对照 GW-501516)
+# Historical manually curated panel of 12 compounds, including GW-501516 as a mechanistic reference.
 star_annot <- data.table(
   pert_key = c("tretinoin", "vorinostat", "dantrolene", "kenpaullone", "diclofenac",
                "genistein", "sb-216763", "pioglitazone", "maxacalcitol", "calcitriol",
@@ -109,7 +109,7 @@ pB <- ggplot(pB_dt, aes(x = S1_mean_z, y = S2_mean_z)) +
     panel.grid.major = element_line(color = "#EFEFEF", linewidth = 0.35)
   )
 
-# --- Panel C: Top 12 明星非细胞毒候选药三层镜像热图 ---
+# Panel C: connectivity scores for the 12 curated compounds.
 hm_long <- melt(
   star_dt[, .(Drug = pert_name, MOA, Clinical,
               `S1\nTraining` = S1_mimic,

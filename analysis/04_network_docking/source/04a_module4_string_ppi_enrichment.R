@@ -156,4 +156,4 @@ cat(sprintf("\n--- [4] Reactome 显著富集条目数 (FDR < 0.05): %d (Top 15) 
 if (nrow(ere_df) > 0) print(head(ere_df[, .(ID, Description, Count, p.adjust = signif(p.adjust, 3), geneID)], 15), row.names = FALSE)
 sink()
 
-cat("Module 4 Step 1 完成！请把 ./step4_1_audit.txt 发给我审查。\n")
+cat("Network and enrichment analysis complete. Summary: ./step4_1_audit.txt\n")
