@@ -1,7 +1,13 @@
 # Runbook
 
+## 0. Public code-only release: obtaining the data inputs
+
+The current public repository contains analysis code, documentation, manifests and validation records, but **not** the 87 frozen derived files normally held under `data/` (approximately 17.5 MB). The offline workflow in Section 1 therefore cannot complete in a code-only clone until the matching `data/` snapshot is obtained from the authors or a later data release and restored at the repository root.
+
+Expected subdirectories are `data/evidence/`, `data/module2_audit/`, `data/module3_plot/`, `data/module4_plot/`, `data/plot_inputs/` (including `signatures/`, `external/`, `mr/` and `module3/`) and `data/reference_outputs/`. Verify restored files against `validation/DATA_SHA256SUMS.tsv` and `DATA_MANIFEST.tsv`. Until the data are restored, the reports and pixel/table comparisons under `validation/` remain archived execution evidence; a missing-input error from `reproduce/run_offline.R` reflects the absent data snapshot, not a failure of the analysis code. The live/raw stages in Section 2 additionally require their own original inputs, external services and credentials as described.
+
 ## 1. Tested offline reproduction (recommended)
-Run these commands from this repository's root, where README.md and data/ are present:
+Run these commands from this repository's root, where README.md and the restored `data/` inputs are present (see Section 0; `data/` is not included in the code-only public release):
 
 ```
 Rscript --vanilla environment/install_offline_dependencies.R
@@ -25,7 +31,7 @@ Use an empty scratch project separate from the manuscript/results directory. The
 
 ### Connectivity
 - 02a/02b/02c use signatures and original SigCom queries/results, and 02d contains the historical manual candidate list. Online services can change. The offline 02e reproduces exact historical direction and name exclusion logic, not a new manual selection.
-- Required exact files for the independent audit are bundled:
+- The independent audit expects the exact frozen files below under `data/`. In the code-only public release they are not bundled and must first be restored as described in Section 0:
 ```
 Rscript analysis/02_connectivity/02e_module2_selection_audit.R data/plot_inputs/CMap_S1_S2_S3_merged_fixed.tsv data/module2_audit/Table1_NonCytotoxic_DualPathway_Pool.tsv data/module2_audit/Table1_Top12_Star_Candidates.tsv reproduced/module2
 ```
@@ -48,4 +54,4 @@ Rscript analysis/02_connectivity/02e_module2_selection_audit.R data/plot_inputs/
 - No live MR, SuSiE, SMR, LD or GTEx runs are executed by the offline runner. Historic technical failures are preserved as statuses. Verify archive availability and data versions before any fresh analysis.
 
 ## 3. Verify before upload
-Check CODE_MANIFEST, DATA_MANIFEST, validation/ and SHA256 manifest. Confirm data provider redistribution permissions and original license. Do not upload tokens, .Rhistory, large caches, original clinical spreadsheets, raw genotype files, or executables. Run the offline workflow on a separate machine if feasible. Archive any future version with an explicit tagged revision; this package itself does not change the existing remote repository.
+Check `CODE_MANIFEST.tsv`, `DATA_MANIFEST.tsv`, `validation/` and the public-file `SHA256SUMS.tsv`. Hashes for the 87 currently undisclosed `data/` files are preserved separately in `validation/DATA_SHA256SUMS.tsv`. Confirm data-provider redistribution permissions and the final code license; the earlier MIT `LICENSE` file is retained unchanged pending author confirmation. Do not upload tokens, .Rhistory, large caches, original clinical spreadsheets, raw genotype files, or executables. Run the offline workflow on a separate machine with the complete `data/` snapshot if feasible. Any future archive should use an explicit new tagged revision and its own Zenodo deposit; the original v1.0.0 tag and DOI 10.5281/zenodo.25453829 remain tied to that earlier snapshot and are not reassigned to this branch.
